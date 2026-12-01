@@ -66,7 +66,7 @@ export default function ProductCollectionPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-[1380px] px-6 pb-10 pt-8 md:px-10 md:pt-14">
+      <section className="mx-auto max-w-345 px-6 pb-10 pt-8 md:px-10 md:pt-14">
         <div className="mb-10 grid items-end gap-8 md:grid-cols-[1fr_420px]">
           <div>
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#767b6e]">The 2026 collection</p>
