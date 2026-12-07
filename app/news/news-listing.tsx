@@ -78,6 +78,7 @@ export default function NewsPage() {
                 <Link
                   key={story.slug}
                   href={`/news/${story.slug}`}
+                  prefetch={false}
                   className="group block rounded-2xl border border-white/10 bg-slate-950/60 p-4 transition-transform duration-200 hover:-translate-y-1 hover:border-cyan-300/40"
                 >
                   <div className="mb-3 flex items-center justify-between">
@@ -108,6 +109,7 @@ export default function NewsPage() {
                 <Link
                   key={story.slug}
                   href={`/news/${story.slug}`}
+                  prefetch={false}
                   className="group flex items-start gap-3 rounded-2xl border border-white/10 bg-slate-950/60 p-3 transition-colors hover:border-cyan-300/30 hover:bg-slate-950"
                 >
                   <div
@@ -136,7 +138,11 @@ export default function NewsPage() {
               Latest coverage
             </h2>
             {featuredNews && (
-              <Link href={`/news/${featuredNews.slug}`} className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-200 transition-colors hover:text-cyan-100">
+              <Link
+                href={`/news/${featuredNews.slug}`}
+                prefetch={false}
+                className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-200 transition-colors hover:text-cyan-100"
+              >
                 Read the lead
               </Link>
             )}
@@ -147,6 +153,7 @@ export default function NewsPage() {
               <Link
                 key={story.slug}
                 href={`/news/${story.slug}`}
+                prefetch={false}
                 className="news-3d-card group block overflow-hidden rounded-[24px] border border-white/10 bg-slate-950/70"
               >
                 <div className="relative h-56 overflow-hidden border-b border-white/10">
