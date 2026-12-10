@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "NOMA Objects",
@@ -10,7 +11,7 @@ export default function ProductLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="product-shell min-h-screen overflow-hidden">
+    <main className={`${styles.shell} min-h-screen overflow-hidden`}>
       <header className="mx-auto flex h-24 max-w-[1380px] items-center justify-between px-6 md:px-10">
         <Link href="/product" className="flex items-center gap-3 no-underline">
           <span className="grid size-9 place-items-center rounded-full border border-black/15">

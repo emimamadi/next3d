@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getProduct, type CartItem } from "../products";
+import styles from "./page.module.css";
+import { pageStyles as tailwindStyles } from "./page.styles";
 
 export default function CartPage() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -29,7 +31,7 @@ export default function CartPage() {
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <section className="mx-auto max-w-[1380px] px-6 pb-24 pt-10 md:px-10">
+    <section className={tailwindStyles.page}>
       <div className="mb-10 flex items-end justify-between">
         <div>
           <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#777c70]">Your selection</p>
@@ -47,7 +49,7 @@ export default function CartPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
+        <div className={tailwindStyles.grid}>
           <div className="border-t border-black/10">
             {cart.map((item) => {
               const product = getProduct(item.productId);
@@ -55,7 +57,7 @@ export default function CartPage() {
               return (
                 <article key={item.productId} className="grid grid-cols-[112px_1fr] gap-5 border-b border-black/10 py-5 md:grid-cols-[160px_1fr]">
                   <div className="grid aspect-square place-items-center rounded-2xl" style={{ background: `linear-gradient(145deg, ${product.color}88, #eceadf)` }}>
-                    <span className="size-14 rounded-[42%_58%_55%_45%] shadow-[inset_-8px_-8px_12px_rgba(0,0,0,.16),10px_12px_16px_rgba(0,0,0,.12)]" style={{ background: `linear-gradient(145deg, #fff, ${product.color} 55%, ${product.accent})`, transform: product.shape === "chair" ? "rotateX(18deg) rotateY(-20deg) scale(.75)" : "rotate(-12deg)" }} />
+                    <span className={styles.object} style={{ background: `linear-gradient(145deg, #fff, ${product.color} 55%, ${product.accent})`, transform: product.shape === "chair" ? "rotateX(18deg) rotateY(-20deg) scale(.75)" : "rotate(-12deg)" }} />
                   </div>
                   <div className="flex flex-col justify-between py-1">
                     <div className="flex justify-between gap-4">

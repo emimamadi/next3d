@@ -9,6 +9,8 @@ import {
 } from "../../homepage-content";
 import { useNewsContent } from "../../news/news-content";
 import type { NewsItem } from "../../news/news-data";
+import styles from "./page.module.css";
+import { pageStyles as tailwindStyles } from "./page.styles";
 
 type TextContentKey = Exclude<keyof HomepageContent, "projects">;
 
@@ -31,8 +33,7 @@ function ContentField({
   multiline?: boolean;
   onChange: (value: string) => void;
 }) {
-  const className =
-    "mt-2 w-full rounded-xl border border-white/10 bg-[#10120f] px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-[#65675f] focus:border-acid/60";
+  const className = `${styles.field} transition placeholder:text-[#65675f]`;
   return (
     <label className="block text-xs font-medium text-[#a5a69f]">
       {label}
@@ -208,7 +209,7 @@ export default function DashboardPage() {
 
   if (!loaded || !newsLoaded) {
     return (
-      <main className="min-h-screen bg-paper px-6 py-12 text-ink">
+      <main className={`${tailwindStyles.loading} px-6 py-12`}>
         <p className="mx-auto max-w-6xl text-sm text-muted">Loading homepage content…</p>
       </main>
     );

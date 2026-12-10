@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import styles from "./page.module.css";
+import { pageStyles } from "./page.styles";
 
 type Category = "All" | "Culture" | "Tech" | "Style" | "Travel";
 
@@ -117,12 +119,12 @@ function StoryCard({
 }) {
   return (
     <button
-      className="blog-story-card group w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#111827] text-left transition-transform duration-200 hover:-translate-y-1"
+      className={`blog-story-card ${styles.storyCard} group overflow-hidden transition-transform duration-200 hover:-translate-y-1`}
       onClick={() => onOpen(story)}
       type="button"
     >
       <span
-        className="relative block h-52 overflow-hidden border-b border-white/10 bg-cover bg-center shadow-[0_16px_30px_rgba(0,0,0,0.28)] transition-transform duration-300 group-hover:scale-[1.02]"
+        className={`${styles.storyImage} bg-cover transition-transform duration-300 group-hover:scale-[1.02]`}
         style={{ backgroundImage: `url("${story.image}")` }}
         role="img"
         aria-label={story.imageAlt}
@@ -176,14 +178,14 @@ export default function BlogPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(147,120,255,0.18),transparent_30%),linear-gradient(180deg,#090d18_0%,#0e1324_100%)] text-slate-100">
-      <div className="mx-auto flex min-h-[38px] w-[min(1220px,calc(100%-96px))] items-center justify-between border-b border-white/10 font-mono text-[9px] tracking-[0.08em] text-slate-300 md:min-h-[38px] sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)]">
+    <main className={styles.main}>
+      <div className={pageStyles.topBar}>
         <span>MONDAY, OCTOBER 26</span>
         <span className="hidden items-center gap-2 md:inline-flex"><span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.7)]" /> A brighter take on what&apos;s happening</span>
         <a href="#newsletter" className="transition-colors hover:text-violet-300">Get the daily edit <span aria-hidden="true">↗</span></a>
       </div>
 
-      <header className="mx-auto flex h-[83px] w-[min(1220px,calc(100%-96px))] items-center justify-between gap-7 sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)]">
+      <header className={pageStyles.header}>
         <a className="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.075em] text-white no-underline" href="/blog" aria-label="The Daily Edit home">
           <span className="flex h-[26px] w-[25px] items-center gap-1 perspective-[70px]" aria-hidden="true">
             <i className="block h-[18px] w-[6px] -skew-y-[28deg] rotate-y-[-25deg] rounded-[2px] bg-gradient-to-b from-violet-300 to-violet-600 shadow-[2px_2px_0_rgba(75,48,172,0.17)]" />
@@ -207,7 +209,7 @@ export default function BlogPage() {
             </button>
           ))}
         </nav>
-        <label className="ml-auto flex h-9 w-[205px] items-center gap-2 rounded-lg border border-white/10 bg-slate-950/70 px-2.5 text-slate-300 md:ml-0">
+        <label className={pageStyles.search}>
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 text-slate-400">
             <circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" strokeWidth="1.5" />
             <path d="m13.2 13.2 4 4" stroke="currentColor" strokeWidth="1.5" />
@@ -223,24 +225,24 @@ export default function BlogPage() {
         </label>
       </header>
 
-      <section className="mx-auto mt-4 grid min-h-113.75 w-[min(1220px,calc(100%-96px))] items-center gap-8 rounded-[26px] border border-violet-500/20 bg-[radial-gradient(circle_at_80%_50%,rgba(143,110,255,0.32),transparent_30%),linear-gradient(120deg,#0b1429_0%,#101c33_50%,#0b1322_100%)] px-[7.2%] py-12 shadow-[0_24px_70px_rgba(14,18,34,0.55)] sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)] md:grid-cols-[0.86fr_1.14fr]" aria-labelledby="blog-title">
+      <section className={`${styles.hero} grid sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)] md:grid-cols-[0.86fr_1.14fr]`} aria-labelledby="blog-title">
         <div className="relative z-10">
           <span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.07em] text-slate-300"><span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(167,139,250,0.7)]" /> A little more curious. A lot more you.</span>
           <h1 id="blog-title" className="mt-5 text-[clamp(46px,6.1vw,77px)] font-semibold leading-[0.98] tracking-[-0.085em] text-white">A fresh take<br />on <em className="font-serif text-violet-300 not-italic tracking-[-0.08em]">what&apos;s next.</em></h1>
           <p className="mt-4 max-w-[320px] text-sm leading-7 text-slate-300">Good stories for wherever your curiosity takes you.</p>
-          <a className="mt-6 inline-flex items-center gap-4 rounded-lg bg-gradient-to-r from-violet-400 to-violet-500 px-4 py-3 text-[11px] font-medium text-white shadow-[0_12px_26px_rgba(133,108,245,0.38)] transition-transform hover:-translate-y-0.5" href="#latest">Explore today&apos;s stories <ArrowIcon /></a>
+          <a className={`${styles.exploreButton} transition-transform hover:-translate-y-0.5`} href="#latest">Explore today&apos;s stories <ArrowIcon /></a>
           <span className="mt-12 block font-mono text-[8px] tracking-[0.1em] text-slate-300">YOUR DAILY DOSE OF DISCOVERY <span className="mx-1 text-violet-300">·</span> VOL. 01</span>
         </div>
         <div className="relative grid min-w-0 place-items-center" aria-label="Featured story: The art of doing nothing is having a moment">
           <div className="absolute h-[72%] w-[90%] rounded-full border border-violet-400/20" />
           <div className="absolute h-[88%] w-[78%] rounded-full border border-violet-400/10" style={{ transform: "rotate(33deg) rotateX(68deg)" }} />
           <button
-            className="relative flex h-[315px] w-[min(76%,425px)] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-cover bg-center p-4 text-left text-white shadow-[20px_32px_56px_rgba(12,17,28,0.5)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-[29px_42px_68px_rgba(12,17,28,0.6)]"
+            className={`${styles.featureCard} transition-transform duration-300 hover:-translate-y-1 hover:shadow-[29px_42px_68px_rgba(12,17,28,0.6)]`}
             onClick={() => setSelectedStory(stories[0])}
             style={{ backgroundImage: `url("${stories[0].image}")`, transform: "rotateY(-10deg) rotateX(3deg) rotateZ(-2deg)" }}
             type="button"
           >
-            <span className="relative z-10 inline-flex items-center gap-2 self-start rounded-md border border-white/30 bg-slate-900/20 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.08em] text-white/90"><span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(214,240,123,0.8)]" /> TODAY&apos;S BIG READ</span>
+            <span className={styles.featureBadge}><span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(214,240,123,0.8)]" /> TODAY&apos;S BIG READ</span>
             <span className="relative z-10 flex flex-col items-start gap-2">
               <span className="font-mono text-[9px] tracking-[0.04em] text-slate-100">Culture <span className="mx-1 text-lime-300">·</span> 6 min read</span>
               <strong className="text-[clamp(19px,2.4vw,28px)] font-semibold leading-[1.08] tracking-[-0.045em]">The art of doing nothing<br />is having a moment</strong>
@@ -271,7 +273,7 @@ export default function BlogPage() {
         ))}
       </section>
 
-      <section className="mx-auto mt-12 w-[min(1220px,calc(100%-96px))] sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)]" id="latest" aria-labelledby="latest-title">
+      <section className={pageStyles.latestSection} id="latest" aria-labelledby="latest-title">
         <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-slate-400">THE GOOD STUFF, RIGHT NOW</span>
@@ -292,7 +294,7 @@ export default function BlogPage() {
           </div>
         </div>
         {filteredStories.length ? (
-          <div className="blog-story-grid grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className={pageStyles.storyGrid}>
             {filteredStories.map((story, index) => (
               <StoryCard key={story.title} story={story} index={index} onOpen={setSelectedStory} />
             ))}
@@ -308,7 +310,7 @@ export default function BlogPage() {
         )}
       </section>
 
-      <section className="relative mx-auto mt-16 grid min-h-[248px] w-[min(1220px,calc(100%-96px))] items-center gap-8 overflow-hidden rounded-[20px] bg-[linear-gradient(115deg,#211b32_0%,#32244d_63%,#493279_100%)] p-[42px_7%] shadow-[0_22px_50px_rgba(49,37,79,0.17)] text-white sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)] md:grid-cols-[1.1fr_0.9fr]" id="newsletter">
+      <section className={`${styles.newsletter} relative grid sm:w-[calc(100%-48px)] max-[640px]:w-[calc(100%-32px)] md:grid-cols-[1.1fr_0.9fr]`} id="newsletter">
         <div className="absolute left-[42%] top-[-120px] h-[290px] w-[290px] rounded-full border border-violet-200/20 shadow-[0_0_0_23px_rgba(216,202,255,0.035),0_0_0_54px_rgba(216,202,255,0.025)]" style={{ transform: "rotateX(65deg) rotateZ(-25deg)" }} aria-hidden="true" />
         <div className="relative z-10">
           <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-violet-200">A GOOD THING IN YOUR INBOX</span>

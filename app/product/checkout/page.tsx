@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { getProduct, type CartItem } from "../products";
+import styles from "./page.module.css";
+import { pageStyles as tailwindStyles } from "./page.styles";
 
 export default function CheckoutPage() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -40,7 +42,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <section className="mx-auto max-w-[1380px] px-6 pb-24 pt-10 md:px-10">
+    <section className={tailwindStyles.page}>
       <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#777c70]">Secure checkout</p>
       <h1 className="mb-10 text-5xl font-medium tracking-[-0.06em] md:text-7xl">Checkout</h1>
       {cart.length === 0 ? (
@@ -49,33 +51,33 @@ export default function CheckoutPage() {
           <Link href="/product" className="mt-3 inline-block text-xs underline underline-offset-4">Browse collection</Link>
         </div>
       ) : (
-        <form onSubmit={submitOrder} className="grid gap-10 lg:grid-cols-[1fr_360px]">
+        <form onSubmit={submitOrder} className={tailwindStyles.form}>
           <div className="space-y-8">
-            <fieldset className="grid gap-4 rounded-[24px] border border-black/10 bg-white/35 p-5 md:p-6">
+            <fieldset className={`${styles.field} md:p-6`}>
               <legend className="px-2 text-sm font-semibold">Contact</legend>
               <label className="grid gap-2 text-xs font-semibold text-[#65695f]">
                 Email
-                <input required type="email" name="email" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none focus:border-[#687950]" />
+                <input required type="email" name="email" className={`${styles.input} font-normal focus:border-[#687950]`} />
               </label>
             </fieldset>
-            <fieldset className="grid gap-4 rounded-[24px] border border-black/10 bg-white/35 p-5 md:p-6">
+            <fieldset className={`${styles.field} md:p-6`}>
               <legend className="px-2 text-sm font-semibold">Delivery address</legend>
               <div className="grid gap-4 md:grid-cols-2">
-                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">First name<input required name="firstName" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
-                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Last name<input required name="lastName" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
+                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">First name<input required name="firstName" className={`${styles.input} font-normal`} /></label>
+                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Last name<input required name="lastName" className={`${styles.input} font-normal`} /></label>
               </div>
-              <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Address<input required name="address" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
+              <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Address<input required name="address" className={`${styles.input} font-normal`} /></label>
               <div className="grid gap-4 md:grid-cols-2">
-                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">City<input required name="city" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
-                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Postal code<input required name="postalCode" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
+                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">City<input required name="city" className={`${styles.input} font-normal`} /></label>
+                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Postal code<input required name="postalCode" className={`${styles.input} font-normal`} /></label>
               </div>
             </fieldset>
-            <fieldset className="grid gap-4 rounded-[24px] border border-black/10 bg-white/35 p-5 md:p-6">
+            <fieldset className={`${styles.field} md:p-6`}>
               <legend className="px-2 text-sm font-semibold">Payment</legend>
-              <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Card number<input required inputMode="numeric" autoComplete="cc-number" placeholder="4242 4242 4242 4242" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
+              <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Card number<input required inputMode="numeric" autoComplete="cc-number" placeholder="4242 4242 4242 4242" className={`${styles.input} font-normal`} /></label>
               <div className="grid gap-4 md:grid-cols-2">
-                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Expiry<input required placeholder="MM / YY" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
-                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">CVC<input required inputMode="numeric" placeholder="123" className="h-12 rounded-xl border border-black/10 bg-white/50 px-4 font-normal outline-none" /></label>
+                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">Expiry<input required placeholder="MM / YY" className={`${styles.input} font-normal`} /></label>
+                <label className="grid gap-2 text-xs font-semibold text-[#65695f]">CVC<input required inputMode="numeric" placeholder="123" className={`${styles.input} font-normal`} /></label>
               </div>
             </fieldset>
           </div>

@@ -1,0 +1,2 @@
+.shell { background:radial-gradient(circle at top,rgba(34,211,238,.14),transparent 28%),radial-gradient(circle at bottom right,rgba(168,85,247,.12),transparent 24%),linear-gradient(180deg,#040915 0%,#0b1220 100%); }
+.hero { transform:perspective(1400px) rotateX(8deg) rotateY(-10deg); transform-style:preserve-3d; }

@@ -1,0 +1,2 @@
+.field { display:grid; gap:16px; border:1px solid rgba(0,0,0,.1); border-radius:24px; background:rgba(255,255,255,.35); padding:20px; }
+.input { height:48px; border:1px solid rgba(0,0,0,.1); border-radius:12px; background:rgba(255,255,255,.5); padding-inline:16px; outline:none; }

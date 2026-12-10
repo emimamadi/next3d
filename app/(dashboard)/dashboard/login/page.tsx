@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import styles from './page.module.css';
+import { pageStyles as tailwindStyles } from './page.styles';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,10 +20,10 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(125,92,255,0.28),transparent_32%),radial-gradient(circle_at_bottom_right,rgba(73,201,188,0.2),transparent_26%),linear-gradient(135deg,#070b17_0%,#0e1224_38%,#090d1a_100%)] p-7 text-slate-50">
-      <div className="grid w-full max-w-275 gap-7 rounded-4xl border border-white/10 bg-slate-950/60 p-6 shadow-[0_30px_80px_rgba(8,12,24,0.72)] backdrop-blur-xl lg:grid-cols-[1.1fr_0.9fr]" aria-label="3D login panel">
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(145deg,rgba(19,27,48,0.98),rgba(11,18,28,0.8))] px-4 py-8">
-          <div className="mx-auto flex h-155 max-w-130 flex-col justify-between rounded-[28px] border border-white/10 bg-[linear-gradient(160deg,rgba(19,30,56,0.76),rgba(13,18,28,0.7))] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_30px_60px_rgba(6,10,20,0.7)] transform-[rotateX(18deg)_rotateY(-18deg)] animate-[float-panel_8s_ease-in-out_infinite]">
+    <main className={`${styles.main} grid place-items-center`}>
+      <div className={`${styles.shell} grid rounded-4xl lg:grid-cols-[1.1fr_0.9fr]`} aria-label="3D login panel">
+        <div className={tailwindStyles.visualPanel}>
+          <div className={`${styles.art} mx-auto flex flex-col justify-between`}>
             <div className="flex items-start justify-between px-5 pt-5 font-mono text-[10px] tracking-[0.22em] text-slate-200/80">
               <span>LIVE ORBIT</span>
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-slate-800/40 px-3 py-1.5 text-[10px] tracking-[0.16em]">
@@ -34,8 +36,8 @@ export default function LoginPage() {
               <div className="grid place-items-center perspective-[1000px]">
                 <div className="col-start-1 row-start-1 h-[min(78%,350px)] w-[min(78%,350px)] rounded-full border border-violet-200/70" style={{ transform: "rotateX(72deg) rotateZ(14deg)" }} />
                 <div className="col-start-1 row-start-1 h-[min(62%,290px)] w-[min(62%,290px)] rounded-full border border-cyan-200/60" style={{ transform: "rotateY(78deg) rotateZ(-18deg)" }} />
-                <div className="col-start-1 row-start-1 grid h-40 w-40 place-items-center rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.9),rgba(141,159,255,0.9)_24%,rgba(55,76,121,0.9)_62%,rgba(11,13,22,0.95)_100%)] shadow-[0_0_36px_rgba(119,138,255,0.5),inset_10px_8px_20px_rgba(255,255,255,0.26),inset_-18px_-16px_30px_rgba(10,12,32,0.7)] transform-[translateZ(34px)]">
-                  <div className="h-[96%] w-[96%] rounded-full bg-[radial-gradient(circle,rgba(124,230,255,0.5),rgba(93,96,255,0.18)_46%,transparent_70%)] animate-[pulse_3.6s_ease-in-out_infinite]" />
+                <div className={`${styles.orb} col-start-1 row-start-1`}>
+                  <div className="h-[96%] w-[96%] rounded-full bg-[radial-gradient(circle,rgba(124,230,255,0.5),rgba(93,96,255,0.18)_46%,transparent_70%)]" />
                 </div>
                 <div className="col-start-1 row-start-1 h-70 w-70 rounded-full border border-white/30" style={{ transform: "rotateX(72deg) rotateY(58deg)" }} />
                 <div className="col-start-1 row-start-1 h-55 w-55 rounded-full border border-white/20" style={{ transform: "rotateY(62deg) rotateX(64deg)" }} />
@@ -48,7 +50,7 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="flex items-center justify-center rounded-3xl border border-white/10 bg-slate-950/45 p-5 sm:p-8">
+        <div className={tailwindStyles.formPanel}>
           <div className="w-full max-w-105">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-violet-300">Access portal</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-[-0.06em] text-white">Welcome back</h1>
@@ -63,7 +65,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-white/10 bg-slate-900/80 px-3.5 py-3 text-sm text-white placeholder:text-slate-400 focus:border-violet-400/60 focus:outline-none"
+                  className={styles.input}
                 />
               </div>
 
@@ -75,7 +77,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter password"
-                  className="w-full rounded-xl border border-white/10 bg-slate-900/80 px-3.5 py-3 text-sm text-white placeholder:text-slate-400 focus:border-violet-400/60 focus:outline-none"
+                  className={styles.input}
                 />
               </div>
 

@@ -2,32 +2,34 @@
 
 import { useMemo, useState } from "react";
 import { products, type CartItem, type ProductCategory } from "./products";
+import styles from "./page.module.css";
+import { pageStyles as tailwindStyles } from "./page.styles";
 
 type SortOption = "featured" | "price-low" | "price-high" | "name";
 const categories: Array<"All" | ProductCategory> = ["All", "Seating", "Lighting", "Objects"];
 
 function ProductObject({ shape, color, accent }: { shape: "orb" | "chair" | "lamp"; color: string; accent: string }) {
   return (
-    <div className="product-object-stage" aria-hidden="true">
+    <div className={styles.objectStage} aria-hidden="true">
       {shape === "orb" && (
-        <div className="product-orb" style={{ background: `radial-gradient(circle at 32% 24%, #fdf9ed 0, ${color} 24%, ${accent} 68%, #2e332d 130%)` }} />
+        <div className={styles.orb} style={{ background: `radial-gradient(circle at 32% 24%, #fdf9ed 0, ${color} 24%, ${accent} 68%, #2e332d 130%)` }} />
       )}
       {shape === "lamp" && (
-        <div className="product-lamp" style={{ ["--lamp-color" as string]: color, ["--lamp-accent" as string]: accent }}>
-          <span className="lamp-shade" />
-          <span className="lamp-neck" />
-          <span className="lamp-base" />
+        <div className={styles.lamp} style={{ ["--lamp-color" as string]: color, ["--lamp-accent" as string]: accent }}>
+          <span className={styles.lampShade} />
+          <span className={styles.lampNeck} />
+          <span className={styles.lampBase} />
         </div>
       )}
       {shape === "chair" && (
-        <div className="product-chair" style={{ ["--chair-color" as string]: color, ["--chair-accent" as string]: accent }}>
-          <span className="chair-back" />
-          <span className="chair-seat" />
-          <span className="chair-leg chair-leg-left" />
-          <span className="chair-leg chair-leg-right" />
+        <div className={styles.chair} style={{ ["--chair-color" as string]: color, ["--chair-accent" as string]: accent }}>
+          <span className={styles.chairBack} />
+          <span className={styles.chairSeat} />
+          <span className={`${styles.chairLeg} ${styles.chairLegLeft}`} />
+          <span className={`${styles.chairLeg} ${styles.chairLegRight}`} />
         </div>
       )}
-      <span className="product-shadow" />
+      <span className={styles.shadow} />
     </div>
   );
 }
@@ -66,7 +68,7 @@ export default function ProductCollectionPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-345 px-6 pb-10 pt-8 md:px-10 md:pt-14">
+      <section className={tailwindStyles.intro}>
         <div className="mb-10 grid items-end gap-8 md:grid-cols-[1fr_420px]">
           <div>
             <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-[#767b6e]">The 2026 collection</p>
@@ -79,7 +81,7 @@ export default function ProductCollectionPage() {
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 border-y border-black/10 py-4 md:flex-row md:items-center md:justify-between">
+        <div className={tailwindStyles.toolbar}>
           <div className="flex gap-2 overflow-x-auto" aria-label="Filter products">
             {categories.map((item) => (
               <button
@@ -124,9 +126,9 @@ export default function ProductCollectionPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1380px] grid-cols-1 gap-x-5 gap-y-10 px-6 pb-24 sm:grid-cols-2 md:px-10 lg:grid-cols-3" aria-label="Product collection">
-        {visibleProducts.map((product, index) => (
-          <article key={product.id} className="product-card group" style={{ animationDelay: `${index * 70}ms` }}>
+      <section className={tailwindStyles.productGrid} aria-label="Product collection">
+        {visibleProducts.map((product) => (
+          <article key={product.id} className={`${styles.card} group`}>
             <div className="relative aspect-[4/4.35] overflow-hidden rounded-[28px]" style={{ background: `linear-gradient(145deg, ${product.color}66, #eceadf 78%)` }}>
               <span className="absolute left-5 top-5 z-10 rounded-full border border-black/10 bg-white/50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#606557]">
                 {product.category}

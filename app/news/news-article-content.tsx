@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { useNewsContent } from "./news-content";
+import styles from "./[slug]/page.module.css";
+import { pageStyles } from "./[slug]/page.styles";
 
 export default function NewsArticleContent({ slug }: { slug: string }) {
   const { items, loaded } = useNewsContent();
   const article = items.find((item) => item.slug === slug);
 
   if (!loaded) {
-    return <main className="news-shell min-h-screen px-5 py-8 text-slate-100">Loading story…</main>;
+    return <main className={`${styles.shell} ${pageStyles.page}`}>Loading story…</main>;
   }
 
   if (!article) {
     return (
-      <main className="news-shell grid min-h-screen place-items-center px-5 py-8 text-slate-100">
+      <main className={`${styles.shell} grid min-h-screen place-items-center px-5 py-8 text-slate-100`}>
         <div className="text-center">
           <h1 className="text-3xl font-bold text-white">Story not found</h1>
           <Link href="/news" className="mt-4 inline-block text-cyan-200 hover:text-cyan-100">
@@ -27,7 +29,7 @@ export default function NewsArticleContent({ slug }: { slug: string }) {
   const related = items.filter((item) => item.slug !== article.slug).slice(0, 3);
 
   return (
-    <main className="news-shell min-h-screen px-5 py-8 text-slate-100 md:px-8 lg:px-12">
+    <main className={`${styles.shell} ${pageStyles.page}`}>
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex items-center justify-between gap-3">
           <Link

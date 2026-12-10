@@ -1,0 +1,15 @@
+.shell { min-height:100vh; overflow:hidden; background:radial-gradient(circle at 78% 8%,rgba(194,211,133,.28),transparent 22rem),linear-gradient(135deg,#f3f1e8 0%,#e9ecdf 100%); color:#171a15; }
+.objectStage { position:absolute; inset:8%; display:grid; place-items:center; perspective:900px; transform-style:preserve-3d; transition:transform 700ms cubic-bezier(.2,.75,.2,1); }
+.card:hover .objectStage { transform:translateY(-10px) rotateX(4deg) rotateY(-8deg); }
+.shadow { position:absolute; bottom:8%; width:58%; height:8%; border-radius:50%; background:rgba(32,39,29,.22); filter:blur(13px); transform:rotateX(68deg); }
+.orb { position:relative; z-index:2; width:55%; aspect-ratio:1; border-radius:42% 58% 55% 45% / 48% 44% 56% 52%; box-shadow:inset -24px -22px 34px rgba(38,48,39,.28),inset 14px 12px 20px rgba(255,255,255,.55),18px 30px 38px rgba(45,52,41,.22); transform:rotate(-14deg) rotateY(20deg); }
+.lamp { --lamp-color:#d9ef86; --lamp-accent:#7e9d38; position:relative; z-index:2; width:56%; height:68%; filter:drop-shadow(22px 28px 24px rgba(45,52,41,.2)); transform:rotateY(-12deg); transform-style:preserve-3d; }
+.lampShade { position:absolute; left:12%; top:2%; width:76%; height:46%; border-radius:50% 50% 18% 18%; background:linear-gradient(145deg,#fffce7,var(--lamp-color) 55%,var(--lamp-accent)); box-shadow:inset -16px -10px 24px rgba(42,48,35,.22); transform:perspective(400px) rotateX(-8deg); }
+.lampNeck { position:absolute; left:46%; top:42%; width:8%; height:42%; border-radius:999px; background:linear-gradient(90deg,var(--lamp-accent),var(--lamp-color)); }
+.lampBase { position:absolute; left:24%; bottom:4%; width:52%; height:17%; border-radius:50%; background:linear-gradient(145deg,var(--lamp-color),var(--lamp-accent)); box-shadow:inset -8px -5px 12px rgba(42,48,35,.25); transform:rotateX(64deg); }
+.chair { --chair-color:#d9bba0; --chair-accent:#9f6f54; position:relative; z-index:2; width:62%; height:63%; transform:rotateY(-12deg) rotateX(3deg); transform-style:preserve-3d; filter:drop-shadow(20px 26px 20px rgba(45,52,41,.21)); }
+.chairBack { position:absolute; left:12%; top:2%; width:76%; height:55%; border-radius:48% 52% 38% 42%; background:linear-gradient(145deg,#eee8dc,var(--chair-color) 48%,var(--chair-accent)); box-shadow:inset -14px -12px 22px rgba(58,47,39,.18); transform:rotateX(-12deg); }
+.chairSeat { position:absolute; left:8%; bottom:19%; width:84%; height:29%; border-radius:35% 30% 48% 50%; background:linear-gradient(155deg,var(--chair-color),var(--chair-accent)); transform:rotateX(58deg); }
+.chairLeg { position:absolute; bottom:4%; width:7%; height:34%; border-radius:999px; background:var(--chair-accent); }
+.chairLegLeft { left:20%; }
+.chairLegRight { right:20%; transform:rotate(-8deg); }

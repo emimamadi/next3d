@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import styles from './page.module.css';
+import { pageStyles as tailwindStyles } from './page.styles';
 
 export default function LogoutPage() {
   const [loggingOut, setLoggingOut] = useState(false);
@@ -12,8 +14,8 @@ export default function LogoutPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-5 text-ink">
-      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#171914] p-7 text-center sm:p-9">
+    <main className={`${styles.main} flex items-center justify-center px-5`}>
+      <section className={tailwindStyles.panel}>
         <div className="mx-auto mb-6 flex size-14 items-center justify-center rounded-full border border-acid/30 bg-acid/10 text-2xl text-acid" aria-hidden="true">
           ↪
         </div>
@@ -22,7 +24,7 @@ export default function LogoutPage() {
         <p className="mt-3 text-sm leading-6 text-muted">
           You will be signed out of the content studio and returned to the login page.
         </p>
-        <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-center">
+        <div className={tailwindStyles.actions}>
           <a
             href="/dashboard"
             className="rounded-full border border-white/15 px-5 py-2.5 text-sm text-[#c5c6bf] transition hover:border-white/30 hover:text-ink"

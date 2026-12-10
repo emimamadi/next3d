@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useNewsContent } from "./news-content";
+import styles from "./page.module.css";
+import { pageStyles } from "./page.styles";
 
 export default function NewsPage() {
   const { items: newsItems, loaded } = useNewsContent();
@@ -9,13 +11,13 @@ export default function NewsPage() {
   const stories = newsItems.slice(1);
 
   if (!loaded) {
-    return <main className="news-shell min-h-screen px-5 py-8 text-slate-100">Loading newsroom…</main>;
+    return <main className={pageStyles.page}>Loading newsroom…</main>;
   }
 
   return (
-    <main className="news-shell min-h-screen px-5 py-8 text-slate-100 md:px-8 lg:px-12">
-      <div className="mx-auto max-w-7xl">
-        <header className="mb-10 flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-end md:justify-between">
+    <main className={`${styles.shell} ${pageStyles.page}`}>
+      <div className={pageStyles.shell}>
+        <header className={pageStyles.header}>
           <div>
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.26em] text-cyan-300/80">
               Signal / Newsroom
@@ -32,7 +34,7 @@ export default function NewsPage() {
 
         {featuredNews && (
         <section className="mb-16 grid gap-8 lg:grid-cols-[1.3fr_0.8fr_0.8fr] lg:items-stretch">
-          <div className="news-3d-hero relative overflow-hidden rounded-[28px] border border-white/10 bg-slate-950/70 p-3 shadow-[0_30px_80px_rgba(8,12,26,0.72)]">
+          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-slate-950/70 p-3 shadow-[0_30px_80px_rgba(8,12,26,0.72)]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(125,211,252,0.22),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.22),transparent_26%)]" />
             <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-slate-950">
               <div
@@ -63,7 +65,7 @@ export default function NewsPage() {
             </div>
           </div>
 
-          <aside className="news-3d-card rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-[0_28px_60px_rgba(6,10,18,0.7)]">
+          <aside className={`${styles.card} rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-[0_28px_60px_rgba(6,10,18,0.7)]`}>
             <div className="mb-6 flex items-center justify-between">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-violet-200/80">
                 Top note
@@ -96,7 +98,7 @@ export default function NewsPage() {
             </div>
           </aside>
 
-          <div className="news-3d-card rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-[0_28px_60px_rgba(6,10,18,0.7)]">
+          <div className={`${styles.card} rounded-[28px] border border-white/10 bg-slate-900/80 p-5 shadow-[0_28px_60px_rgba(6,10,18,0.7)]`}>
             <div className="mb-5 flex items-center justify-between">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan-200/80">
                 Briefing
@@ -148,13 +150,13 @@ export default function NewsPage() {
             )}
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          <div className={pageStyles.cardGrid}>
             {newsItems.map((story) => (
               <Link
                 key={story.slug}
                 href={`/news/${story.slug}`}
                 prefetch={false}
-                className="news-3d-card group block overflow-hidden rounded-[24px] border border-white/10 bg-slate-950/70"
+                className={`${styles.card} group block overflow-hidden rounded-[24px] border border-white/10 bg-slate-950/70`}
               >
                 <div className="relative h-56 overflow-hidden border-b border-white/10">
                   <div
