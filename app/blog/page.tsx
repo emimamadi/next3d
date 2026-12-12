@@ -129,7 +129,7 @@ function StoryCard({
         role="img"
         aria-label={story.imageAlt}
       >
-        <span className="absolute inset-0 bg-gradient-to-t from-[#120f1b]/80 via-transparent to-transparent" />
+        <span className="absolute inset-0 bg-linear-to-t from-[#120f1b]/80 via-transparent to-transparent" />
         <span className="absolute left-3 top-3 z-10 font-mono text-[9px] tracking-[0.12em] text-white/80">0{index + 1}</span>
         <span className="absolute bottom-3 right-3 z-10 grid h-8 w-8 place-items-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-sm">
           <ArrowIcon />
@@ -137,7 +137,7 @@ function StoryCard({
       </span>
       <span className="flex flex-col items-start px-4 pb-4 pt-3">
         <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-violet-300">{story.category}</span>
-        <span className="mt-2 text-lg font-semibold tracking-[-0.05em] text-white">{story.title}</span>
+        <span className="mt-2 text-lg font-semibold tracking-tighter text-white">{story.title}</span>
         <span className="mt-2 text-[10px] text-slate-300">{story.author} <span className="mx-1 text-slate-500">·</span> {story.time}</span>
       </span>
     </button>
