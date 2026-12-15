@@ -1,5 +1,14 @@
 import { expect, test } from "@playwright/test";
 
+async function signIn(page: import("@playwright/test").Page) {
+  await page.goto("/dashboard/login");
+  await page.getByLabel("Username").fill("emad");
+  await page.getByLabel("Password").fill("emad");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole("heading", { name: "Homepage dashboard" })).toBeVisible();
+}
+
 test("homepage renders and carousel advances", async ({ page }) => {
   await page.goto("/");
 
@@ -25,8 +34,14 @@ test("mobile navigation opens and routes to sign in", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
 });
 
-test("dashboard edits and persists content and supports project CRUD", async ({ page }) => {
+test("dashboard redirects unauthenticated visitors to login", async ({ page }) => {
   await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/dashboard\/login\?next=%2Fdashboard$/);
+  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+});
+
+test("dashboard edits and persists content and supports project CRUD", async ({ page }) => {
+  await signIn(page);
   await expect(page.getByRole("heading", { name: "Homepage dashboard" })).toBeVisible();
 
   const brandName = page.getByRole("textbox", { name: "Brand name" });
@@ -55,7 +70,7 @@ test("dashboard edits and persists content and supports project CRUD", async ({ 
 });
 
 test("dashboard reports invalid saved content without replacing it", async ({ page }) => {
-  await page.goto("/dashboard");
+  await signIn(page);
   await page.evaluate(() => localStorage.setItem("forme-homepage-content", "{}"));
   await page.reload();
 
@@ -64,7 +79,7 @@ test("dashboard reports invalid saved content without replacing it", async ({ pa
 });
 
 test("dashboard creates, edits, and deletes newsroom stories", async ({ page }) => {
-  await page.goto("/dashboard");
+  await signIn(page);
   await expect(page.getByRole("heading", { name: "Newsroom" })).toBeVisible();
 
   await page.getByRole("button", { name: "+ Add story" }).click();
@@ -102,19 +117,27 @@ test("dashboard creates, edits, and deletes newsroom stories", async ({ page }) 
 
 test("login creates a session and logout clears it", async ({ page }) => {
   await page.goto("/dashboard/login");
-  await page.getByRole("textbox", { name: "Email" }).fill("test@example.com");
-  await page.getByLabel("Password").fill("test-password");
+  await page.getByRole("textbox", { name: "Username" }).fill("emad");
+  await page.getByLabel("Password").fill("incorrect-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator('p[role="alert"]')).toContainText("Invalid username or password");
+  await expect(page).toHaveURL(/\/dashboard\/login$/);
+
+  await page.getByLabel("Password").fill("emad");
   await page.getByRole("button", { name: "Sign in" }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole("heading", { name: "Homepage dashboard" })).toBeVisible();
-  await expect(page.evaluate(() => localStorage.getItem("forme-auth-session"))).resolves.toBe("active");
+  const sessionCookie = (await page.context().cookies()).find((cookie) => cookie.name === "forme-auth-session");
+  expect(sessionCookie?.httpOnly).toBe(true);
 
   await page.goto("/dashboard/logout");
   await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/dashboard\/login$/);
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
-  await expect(page.evaluate(() => localStorage.getItem("forme-auth-session"))).resolves.toBeNull();
+  await expect.poll(async () =>
+    (await page.context().cookies()).some((cookie) => cookie.name === "forme-auth-session"),
+  ).toBe(false);
 });
 
 test("blog filters and searches stories, previews one, and accepts newsletter signup", async ({ page }) => {

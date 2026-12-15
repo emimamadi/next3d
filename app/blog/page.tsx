@@ -188,7 +188,7 @@ export default function BlogPage() {
       <header className={pageStyles.header}>
         <a className="inline-flex items-center gap-2.5 text-[19px] font-extrabold tracking-[-0.075em] text-white no-underline" href="/blog" aria-label="The Daily Edit home">
           <span className="flex h-6.5 w-6.25 items-center gap-1 perspective-[70px]" aria-hidden="true">
-            <i className="block h-4.5 w-[6px] -skew-y-[28deg] rotate-y-[-25deg] rounded-[2px] bg-gradient-to-b from-violet-300 to-violet-600 shadow-[2px_2px_0_rgba(75,48,172,0.17)]" />
+            <i className="block h-4.5 w-1.5 skew-y-[-28deg] rotate-y-[-25deg] rounded-xs bg-gradient-to-b from-violet-300 to-violet-600 shadow-[2px_2px_0_rgba(75,48,172,0.17)]" />
             <i className="block h-[25px] w-[6px] skew-y-[28deg] rotate-y-[25deg] rounded-[2px] bg-gradient-to-b from-violet-300 to-violet-600 shadow-[2px_2px_0_rgba(75,48,172,0.17)]" />
             <i className="block h-[14px] w-[6px] -skew-y-[28deg] rotate-y-[-25deg] rounded-[2px] bg-gradient-to-b from-violet-300 to-violet-600 shadow-[2px_2px_0_rgba(75,48,172,0.17)]" />
           </span>

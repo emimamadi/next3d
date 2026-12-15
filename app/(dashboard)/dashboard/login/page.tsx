@@ -7,16 +7,37 @@ import { pageStyles as tailwindStyles } from './page.styles';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('alex@forme.studio');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(true);
-  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    window.localStorage.setItem('forme-auth-session', 'active');
-    setSubmitted(true);
-    router.push('/dashboard');
+    setError("");
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password, remember }),
+      });
+      const result: { error?: string } = await response.json();
+
+      if (!response.ok) {
+        setError(result.error ?? "Unable to sign in.");
+        return;
+      }
+
+      const next = new URLSearchParams(window.location.search).get("next");
+      router.replace(next && next.startsWith("/dashboard") ? next : "/dashboard");
+    } catch {
+      setError("Unable to reach the sign-in service. Try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -58,13 +79,15 @@ export default function LoginPage() {
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-4">
               <div>
-                <label className="mb-2 block text-xs font-medium text-slate-300" htmlFor="email">Email</label>
+                <label className="mb-2 block text-xs font-medium text-slate-300" htmlFor="username">Username</label>
                 <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="you@example.com"
+                  id="username"
+                  type="text"
+                  required
+                  autoComplete="username"
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  placeholder="Enter username"
                   className={styles.input}
                 />
               </div>
@@ -74,6 +97,8 @@ export default function LoginPage() {
                 <input
                   id="password"
                   type="password"
+                  required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter password"
@@ -95,8 +120,8 @@ export default function LoginPage() {
                 <a href="#" className="text-sm text-violet-300 hover:text-violet-200">Forgot password?</a>
               </div>
 
-              <button type="submit" className="mt-2 w-full rounded-xl bg-linear-to-r from-violet-500 to-indigo-500 px-4 py-3 text-sm font-medium text-white shadow-[0_12px_28px_rgba(99,102,241,0.35)] transition-transform hover:-translate-y-0.5">
-                Sign in
+              <button type="submit" disabled={submitting} className="mt-2 w-full rounded-xl bg-linear-to-r from-violet-500 to-indigo-500 px-4 py-3 text-sm font-medium text-white shadow-[0_12px_28px_rgba(99,102,241,0.35)] transition-transform hover:-translate-y-0.5 disabled:cursor-wait disabled:opacity-70">
+                {submitting ? "Signing in…" : "Sign in"}
               </button>
 
               <div className="my-4 flex items-center gap-3">
@@ -110,9 +135,9 @@ export default function LoginPage() {
                 <button type="button" className="rounded-xl border border-white/10 bg-slate-900/60 px-4 py-3 text-sm text-slate-200 transition-colors hover:border-violet-400/30 hover:text-white">GitHub</button>
               </div>
 
-              {submitted && (
-                <p className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200" role="status">
-                  Logged in successfully. Welcome back.
+              {error && (
+                <p className="mt-4 rounded-xl border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200" role="alert">
+                  {error}
                 </p>
               )}
             </form>

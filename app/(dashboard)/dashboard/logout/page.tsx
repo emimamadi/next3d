@@ -6,11 +6,19 @@ import { pageStyles as tailwindStyles } from './page.styles';
 
 export default function LogoutPage() {
   const [loggingOut, setLoggingOut] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleLogout() {
+  async function handleLogout() {
     setLoggingOut(true);
-    window.localStorage.removeItem('forme-auth-session');
-    window.location.assign('/dashboard/login');
+    setError("");
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error("Logout request failed");
+      window.location.assign('/dashboard/login');
+    } catch {
+      setError("Unable to log out. Please try again.");
+      setLoggingOut(false);
+    }
   }
 
   return (
@@ -24,6 +32,7 @@ export default function LogoutPage() {
         <p className="mt-3 text-sm leading-6 text-muted">
           You will be signed out of the content studio and returned to the login page.
         </p>
+        {error && <p className="mt-3 text-sm text-red-300" role="alert">{error}</p>}
         <div className={tailwindStyles.actions}>
           <a
             href="/dashboard"

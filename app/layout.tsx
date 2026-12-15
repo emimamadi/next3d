@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-
-// import "./globals.css";
+import "./globals.css";
+// 
 
 export const metadata: Metadata = {
   title: "FORME — Ideas in another dimension",
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth motion-reduce:scroll-auto">
+    <html lang="en" className="scroll-smooth motion-reduce:scroll-auto" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
