@@ -38,11 +38,11 @@ export default function NewsPage() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(125,211,252,0.22),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.22),transparent_26%)]" />
             <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-slate-950">
               <div
-                className="relative h-[360px] bg-cover bg-center md:h-[430px]"
+                className="relative h-90 bg-cover bg-center md:h-107.5"
                 style={{ backgroundImage: `url("${featuredNews.heroImage}")` }}
                 aria-label={featuredNews.heroAlt}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/25 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <div className="mb-4 inline-flex rounded-full border border-white/20 bg-slate-900/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em] text-cyan-200 backdrop-blur-sm">
                     {featuredNews.category}
