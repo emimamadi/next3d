@@ -142,10 +142,15 @@ export default function Home() {
         <div className={styles.heroArt} aria-hidden="true">
           <div className={styles.heroGrid} />
           <div className={styles.heroSphere}>
-            <div className="absolute inset-[7%_15%_12%_7%] rotate-[33deg] rounded-[44%_56%_52%_48%/40%_45%_55%_60%] border border-[rgba(245,255,213,0.45)]" />
-            <div className="absolute top-[29%] left-[-2%] h-[38%] w-[104%] rotate-[-28deg] rotate-x-[64deg] rounded-[50%] border border-[rgba(211,244,143,0.55)] shadow-[0_0_25px_rgba(209,241,106,0.12)]" />
-            <div className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(130deg,transparent_36%,rgba(5,9,6,0.18)_37%,transparent_61%)]" />
-            <div className="absolute top-[14%] left-[24%] h-[12%] w-[28%] rotate-[-30deg] rounded-[50%] bg-[rgba(255,255,255,0.28)] blur-[17px]" />
+            <div className={styles.pearStem} />
+            <div className={styles.pearLeaf} />
+            <div className={styles.pearTop} />
+            <div className={styles.pearBody}>
+              <div className={styles.pearHighlight} />
+              <div className={styles.pearBlush} />
+              <div className={styles.pearTexture} />
+            </div>
+            <div className={styles.pearShadow} />
           </div>
           <div className="absolute top-[49%] left-[52%] h-[33%] w-[84%] rounded-[50%] border border-[rgba(216,249,140,0.43)] [transform:translate(-50%,-50%)_rotate(-34deg)_rotateX(66deg)]" />
           <div className="absolute top-[49%] left-[52%] h-[43%] w-[93%] rounded-[50%] border border-[rgba(242,240,233,0.18)] [transform:translate(-50%,-50%)_rotate(32deg)_rotateX(67deg)]" />

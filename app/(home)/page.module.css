@@ -148,10 +148,136 @@
   left: 53%;
   aspect-ratio: 1;
   width: clamp(240px, 33vw, 470px);
-  transform: translate(-50%, -50%) rotate(-24deg) rotateY(-18deg);
-  border-radius: 43% 57% 54% 46% / 42% 43% 57% 58%;
-  background: radial-gradient(ellipse at 30% 23%, rgba(255, 255, 255, 0.92) 0, rgba(244, 255, 187, 0.8) 3%, transparent 12%), radial-gradient(ellipse at 28% 25%, #d8f98c 0, #9ebc56 15%, #718b3f 32%, #435a31 52%, #263425 71%, #141914 83%);
-  box-shadow: inset -36px -35px 60px rgba(0, 0, 0, 0.65), inset 18px 15px 24px rgba(255, 255, 255, 0.16), 0 50px 85px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+  animation: pearFloat 5.5s ease-in-out infinite;
+}
+
+.pearBody {
+  position: absolute;
+  z-index: 2;
+  bottom: 8%;
+  left: 19%;
+  width: 62%;
+  height: 68%;
+  overflow: hidden;
+  border: 1px solid rgba(242, 255, 188, 0.24);
+  border-radius: 38% 44% 48% 52% / 28% 30% 72% 72%;
+  background:
+    radial-gradient(ellipse at 26% 18%, rgba(255, 255, 221, 0.9) 0, rgba(247, 255, 183, 0.72) 7%, transparent 24%),
+    radial-gradient(ellipse at 68% 36%, rgba(223, 243, 124, 0.9) 0, transparent 28%),
+    radial-gradient(ellipse at 38% 58%, #c9df72 0, #9cb94f 38%, #718e38 67%, #3f5828 88%, #26391f 100%);
+  box-shadow:
+    inset -28px -18px 38px rgba(21, 54, 24, 0.72),
+    inset 16px 8px 24px rgba(255, 255, 208, 0.28),
+    0 48px 72px rgba(0, 0, 0, 0.48);
+  transform: rotate(-7deg);
+  transform-origin: 50% 100%;
+}
+
+.pearTop {
+  position: absolute;
+  z-index: 3;
+  top: 17%;
+  left: 39%;
+  width: 29%;
+  height: 29%;
+  border-radius: 50% 50% 42% 58% / 58% 58% 42% 42%;
+  background: radial-gradient(ellipse at 28% 22%, #efffa1 0, #b4ce5d 28%, #718c3a 68%, #40572a 100%);
+  box-shadow: inset -12px -8px 18px rgba(34, 62, 27, 0.5), 0 14px 20px rgba(25, 35, 18, 0.22);
+  transform: rotate(8deg);
+}
+
+.pearStem {
+  position: absolute;
+  z-index: 4;
+  top: 5%;
+  left: 49%;
+  width: 5.5%;
+  height: 22%;
+  border-radius: 70% 30% 40% 60%;
+  background: linear-gradient(90deg, #2b321a, #7a7041 44%, #3d4524 78%, #1d2418);
+  box-shadow: inset 3px 0 4px rgba(213, 190, 112, 0.28);
+  transform: rotate(16deg);
+  transform-origin: 50% 100%;
+}
+
+.pearLeaf {
+  position: absolute;
+  z-index: 5;
+  top: 7%;
+  left: 55%;
+  width: 24%;
+  height: 11%;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #dffb7f 0, #91b54a 48%, #4d702f 100%);
+  box-shadow: inset 5px 3px 8px rgba(255, 255, 202, 0.22), 0 10px 20px rgba(0, 0, 0, 0.16);
+  transform: rotate(-18deg);
+  transform-origin: 0 100%;
+}
+
+.pearLeaf::after {
+  content: "";
+  position: absolute;
+  top: 48%;
+  left: 8%;
+  width: 88%;
+  height: 1px;
+  background: rgba(55, 82, 38, 0.65);
+  transform: rotate(-10deg);
+}
+
+.pearHighlight {
+  position: absolute;
+  top: 13%;
+  left: 12%;
+  width: 31%;
+  height: 44%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 224, 0.78), rgba(255, 255, 224, 0.08) 62%, transparent);
+  filter: blur(2px);
+  transform: rotate(16deg);
+}
+
+.pearBlush {
+  position: absolute;
+  right: 8%;
+  bottom: 16%;
+  width: 28%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(181, 132, 72, 0.32), transparent 68%);
+  filter: blur(7px);
+  transform: rotate(-18deg);
+}
+
+.pearTexture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background-image:
+    radial-gradient(circle at 20% 32%, #4c632c 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 18%, #ecf7a1 0 1px, transparent 1.5px),
+    radial-gradient(circle at 58% 72%, #536932 0 1px, transparent 1.5px);
+  background-size: 27px 31px, 33px 29px, 37px 35px;
+  mix-blend-mode: soft-light;
+}
+
+.pearShadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 2%;
+  left: 14%;
+  width: 72%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  filter: blur(18px);
+  transform: rotate(-4deg);
+}
+
+@keyframes pearFloat {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-1deg) rotateY(-4deg); }
+  50% { transform: translate(-50%, calc(-50% - 10px)) rotate(1deg) rotateY(5deg); }
 }
 
 .carouselItem {
@@ -263,6 +389,7 @@
   .menuButton,
   .ctaLink,
   .carouselControl { transition:none; }
+  .heroSphere { animation:none; }
 }
 
 @media (min-width: 1500px) {
