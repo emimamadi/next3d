@@ -13,6 +13,13 @@ test("homepage renders and carousel advances", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: /ideas in another dimension/i })).toBeVisible();
+  const pear = page.getByTestId("rotating-pear");
+  await expect(pear).toBeVisible();
+  expect(await pear.evaluate((element) => element.tagName.toLowerCase())).toBe("svg");
+  const firstTransform = await pear.evaluate((element) => getComputedStyle(element).transform);
+  await page.waitForTimeout(300);
+  const secondTransform = await pear.evaluate((element) => getComputedStyle(element).transform);
+  expect(secondTransform).not.toBe(firstTransform);
   await expect(page.getByLabel("Project 1 of 5")).toBeVisible();
   await page.getByRole("button", { name: "Next project" }).click();
   await expect(page.getByLabel("Project 2 of 5")).toBeVisible();

@@ -142,14 +142,79 @@ export default function Home() {
         <div className={styles.heroArt} aria-hidden="true">
           <div className={styles.heroGrid} />
           <div className={styles.heroSphere}>
-            <div className={styles.pearStem} />
-            <div className={styles.pearLeaf} />
-            <div className={styles.pearTop} />
-            <div className={styles.pearBody}>
-              <div className={styles.pearHighlight} />
-              <div className={styles.pearBlush} />
-              <div className={styles.pearTexture} />
-            </div>
+            <svg
+              className={styles.pearRotator}
+              data-testid="rotating-pear"
+              viewBox="0 0 400 500"
+              preserveAspectRatio="xMidYMid meet"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient id="pear-skin" x1="12%" y1="8%" x2="92%" y2="92%">
+                  <stop offset="0%" stopColor="#e9e9a1" />
+                  <stop offset="22%" stopColor="#ced776" />
+                  <stop offset="55%" stopColor="#aabd58" />
+                  <stop offset="82%" stopColor="#829443" />
+                  <stop offset="100%" stopColor="#536632" />
+                </linearGradient>
+                <radialGradient id="pear-light" cx="27%" cy="24%" r="70%">
+                  <stop offset="0%" stopColor="#fffde1" stopOpacity=".88" />
+                  <stop offset="28%" stopColor="#f5f4c2" stopOpacity=".42" />
+                  <stop offset="100%" stopColor="#f5f4c2" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="pear-shade" cx="88%" cy="55%" r="66%">
+                  <stop offset="0%" stopColor="#26381f" stopOpacity=".54" />
+                  <stop offset="58%" stopColor="#536632" stopOpacity=".18" />
+                  <stop offset="100%" stopColor="#536632" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="pear-blush" cx="78%" cy="70%" r="50%">
+                  <stop offset="0%" stopColor="#a76b43" stopOpacity=".38" />
+                  <stop offset="54%" stopColor="#bb8a50" stopOpacity=".16" />
+                  <stop offset="100%" stopColor="#bb8a50" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="pear-stem" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#282a1c" />
+                  <stop offset="42%" stopColor="#81704a" />
+                  <stop offset="72%" stopColor="#51452d" />
+                  <stop offset="100%" stopColor="#25291b" />
+                </linearGradient>
+                <linearGradient id="pear-leaf" x1="18%" y1="10%" x2="88%" y2="90%">
+                  <stop offset="0%" stopColor="#d3df8a" />
+                  <stop offset="48%" stopColor="#8fa752" />
+                  <stop offset="100%" stopColor="#405c31" />
+                </linearGradient>
+                <pattern id="pear-freckles" width="23" height="27" patternUnits="userSpaceOnUse">
+                  <circle cx="4" cy="6" r="1" fill="#495b2e" fillOpacity=".56" />
+                  <circle cx="16" cy="11" r=".7" fill="#fff5c1" fillOpacity=".8" />
+                  <circle cx="9" cy="22" r=".85" fill="#5b6033" fillOpacity=".48" />
+                  <circle cx="22" cy="25" r=".55" fill="#fff5c1" fillOpacity=".68" />
+                </pattern>
+                <filter id="pear-cast-shadow" x="-25%" y="-20%" width="160%" height="160%">
+                  <feDropShadow dx="5" dy="14" stdDeviation="13" floodColor="#000" floodOpacity=".32" />
+                </filter>
+                <filter id="pear-soft-glow" x="-60%" y="-30%" width="220%" height="160%">
+                  <feGaussianBlur stdDeviation="12" />
+                </filter>
+                <clipPath id="pear-body-clip">
+                  <path d="M200 94 C194 113 179 126 158 137 C116 159 87 187 72 225 C57 264 64 307 84 342 C105 391 151 423 200 423 C249 423 295 391 316 342 C336 307 343 264 328 225 C313 187 284 159 242 137 C221 126 206 113 200 94Z" />
+                </clipPath>
+              </defs>
+              <g>
+                <path d="M213 72 C233 38 269 27 301 37 C282 66 252 82 217 79 C216 76 214 74 213 72Z" fill="url(#pear-leaf)" />
+                <path d="M216 76 C244 59 270 47 294 40 M244 60 L238 47 M263 52 L261 42 M246 59 L256 71" fill="none" stroke="#496538" strokeOpacity=".68" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M199 105 C190 87 193 62 206 43 C214 31 226 27 231 34 C235 41 226 50 221 62 C215 77 218 91 225 104Z" fill="url(#pear-stem)" />
+                <path d="M200 94 C194 113 179 126 158 137 C116 159 87 187 72 225 C57 264 64 307 84 342 C105 391 151 423 200 423 C249 423 295 391 316 342 C336 307 343 264 328 225 C313 187 284 159 242 137 C221 126 206 113 200 94Z" fill="url(#pear-skin)" stroke="#f4f1bd" strokeOpacity=".3" strokeWidth="1.5" filter="url(#pear-cast-shadow)" />
+                <g clipPath="url(#pear-body-clip)">
+                  <rect x="55" y="85" width="290" height="350" fill="url(#pear-light)" />
+                  <rect x="55" y="85" width="290" height="350" fill="url(#pear-shade)" />
+                  <ellipse cx="265" cy="302" rx="100" ry="91" fill="url(#pear-blush)" />
+                  <ellipse cx="140" cy="228" rx="25" ry="102" fill="#fffde2" fillOpacity=".24" filter="url(#pear-soft-glow)" />
+                  <rect x="55" y="85" width="290" height="350" fill="url(#pear-freckles)" opacity=".3" />
+                </g>
+                <ellipse cx="200" cy="97" rx="8" ry="4" fill="#41472a" fillOpacity=".48" />
+                <path d="M194 99 Q200 103 206 99 M195 101 L192 104 M205 101 L208 104" fill="none" stroke="#69713a" strokeOpacity=".68" strokeWidth="1" strokeLinecap="round" />
+              </g>
+            </svg>
             <div className={styles.pearShadow} />
           </div>
           <div className="absolute top-[49%] left-[52%] h-[33%] w-[84%] rounded-[50%] border border-[rgba(216,249,140,0.43)] [transform:translate(-50%,-50%)_rotate(-34deg)_rotateX(66deg)]" />
