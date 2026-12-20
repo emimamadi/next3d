@@ -93,8 +93,8 @@ export default function Home() {
             onClick={() => setMobileMenuOpen((isOpen) => !isOpen)}
           >
             <span className="relative block h-3.5 w-4" aria-hidden="true">
-              <span className={`absolute left-0 block h-px w-4 bg-current transition-transform ${mobileMenuOpen ? "top-[6px] rotate-45" : "top-[3px]"}`} />
-              <span className={`absolute left-0 block h-px w-4 bg-current transition-transform ${mobileMenuOpen ? "top-[6px] -rotate-45" : "top-[10px]"}`} />
+              <span className={`absolute left-0 block h-px w-4 bg-current transition-transform ${mobileMenuOpen ? "top-1.5 rotate-45" : "top-0.75"}`} />
+              <span className={`absolute left-0 block h-px w-4 bg-current transition-transform ${mobileMenuOpen ? "top-1.5 -rotate-45" : "top-2.5"}`} />
             </span>
           </button>
         </div>
@@ -120,7 +120,7 @@ export default function Home() {
       >
         <div className={pageStyles.heroCopy}>
           <p className={pageStyles.eyebrow}>
-            <span className="mr-2 mb-px inline-block size-[6px] rounded-full bg-acid shadow-[0_0_12px_rgba(209,241,106,0.6)]" />
+            <span className="mr-2 mb-px inline-block size-1.5 rounded-full bg-acid shadow-[0_0_12px_rgba(209,241,106,0.6)]" />
             {content.heroEyebrow}
           </p>
           <h1 className={pageStyles.heroTitle}>
@@ -132,7 +132,7 @@ export default function Home() {
             {content.heroDescription}
           </p>
           <a
-            className={`${styles.ctaLink} transition-colors duration-[180ms] hover:text-acid hover:decoration-acid motion-reduce:transition-none`}
+            className={`${styles.ctaLink} transition-colors duration-180 hover:text-acid hover:decoration-acid motion-reduce:transition-none`}
             href="#work"
           >
             {content.heroCta} <span className="text-acid" aria-hidden="true">↓</span>
