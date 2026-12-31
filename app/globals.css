@@ -17,6 +17,11 @@ body {
 }
 
 body {
-  background: #070b17;
-  color: #eef2ff;
+  background: #111310;
+  color: #f2f0e9;
+}
+
+::selection {
+  background: #d1f16a;
+  color: #111310;
 }

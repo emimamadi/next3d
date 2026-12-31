@@ -217,6 +217,14 @@ export default function Home() {
             </svg>
             <div className={styles.pearShadow} />
           </div>
+          <div className={styles.heroTag} aria-hidden="true">
+            <span>3D / 01</span>
+            <strong>Spatial object</strong>
+          </div>
+          <div className={styles.heroChip} aria-hidden="true">
+            <span>LIVE</span>
+            <i />
+          </div>
           <div className="absolute top-[49%] left-[52%] h-[33%] w-[84%] rounded-[50%] border border-[rgba(216,249,140,0.43)] transform-[translate(-50%,-50%)_rotate(-34deg)_rotateX(66deg)]" />
           <div className="absolute top-[49%] left-[52%] h-[43%] w-[93%] rounded-[50%] border border-[rgba(242,240,233,0.18)] transform-[translate(-50%,-50%)_rotate(32deg)_rotateX(67deg)]" />
           <div className="absolute right-[8%] bottom-[7%] flex w-35 justify-between font-mono text-[8px] tracking-[0.08em] text-[#85887e] max-[760px]:right-[1%] max-[760px]:bottom-[2%]">
